@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reaz’s Sweet Corner</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DUMMY123"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DUMMY123');
+</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts: Cormorat Garamont (utama) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Montserrat:wght@200;400;500&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <!-- Products Data (Single Source of Truth) -->
+  <script src="js/products.js"></script>
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#home" class="nav-logo">
+<i data-lucide="shopping-bag" class="logo-icon" aria-hidden="true"></i>
+        <span class="logo-text">Reaz’s <em>Sweet Corner</em></span>
+      </a>
+
+      <!-- Menu desktop -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#products" class="nav-link">Produk</a></li>
+        <li><a href="#contact" class="nav-link">Kontak</a></li>
+        <li><a href="tracking.html" class="nav-link">Pesanan</a></li>
+        <li id="navLoginItem"><a href="login.html" class="nav-link">Login</a></li>
+        <li id="navUserItem" style="display:none;align-items:center;gap:0.5rem;">
+          <a href="profile.html" class="nav-link" id="navUserName"><i data-lucide="user" aria-hidden="true" style="width:18px;height:18px;vertical-align:-4px;"></i> Akun</a>
+          <button class="nav-link nav-logout-btn" onclick="logoutUser()" style="background:none;border:none;cursor:pointer;font-family:inherit;font-size:inherit;color:inherit;padding:0.4rem 0.75rem;">Keluar</button>
+        </li>
+      </ul>
+
+      <!-- Tombol keranjang -->
+      <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+        <i data-lucide="shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+      <!-- Hamburger menu (mobile) -->
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-decor"></div>
+    <div class="hero-content">
+      <p class="hero-tag">Sweet bakery moments, made fresh.</p>
+      <h1 class="hero-title">
+        Roti Hangat, Kue Elegan, dan<br />
+        Camilan Lezat <em>untuk Setiap</em><br />
+        Momen Spesial
+      </h1>
+      <p class="hero-desc">
+        Temukan beragam roti, pastry, dan kue berkualitas yang dibuat dengan bahan pilihan untuk membuat momen santai maupun acara spesial terasa lebih istimewa.
+      </p>
+     <div id="indahWatermark">Developed by Reghina</div>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">Lihat Koleksi</a>
+        <a href="#contact" class="btn btn-outline">Hubungi Kami</a>
+      </div>
+      <!-- Badge statistik -->
+      <div class="hero-stats">
+        <div class="stat"><strong>1000+</strong><span>Pelanggan</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>24+</strong><span>Produk Premium</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong><i data-lucide="star" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;"></i> 5.0</strong><span>Rating</span></div>
+      </div>
+    </div>
+<div class="hero-visual">
+      <div class="hero-circle hero-circle--lg"></div>
+      <div class="hero-circle hero-circle--sm"></div>
+      <div class="hero-flower-grid">
+        <div class="flower-card fc1"><span>Fresh Brioche</span></div>
+        <div class="flower-card fc2"><span>Classic Cakes</span></div>
+        <div class="flower-card fc3"><span>Flaky Croissants</span></div>
+        <div class="flower-card fc4"><span>Sweet Pastries</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BANNER PROMO ===================== -->
+  <section class="promo-banner">
+    <div class="promo-track">
+<span><i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;"></i> Gratis Ongkir untuk area Bandung &nbsp;&nbsp; ✦ &nbsp;&nbsp;</span>
+<span> Freshly baked setiap pagi &nbsp;&nbsp; ✦ &nbsp;&nbsp;</span>
+<span> Kue custom untuk acara spesial &nbsp;&nbsp; ✦ &nbsp;&nbsp;</span>
+<span> Rasa lembut dan tekstur premium &nbsp;&nbsp; ✦ &nbsp;&nbsp;</span>
+<span> Gratis Ongkir untuk area Bandung &nbsp;&nbsp; ✦ &nbsp;&nbsp;</span>
+<span> Freshly baked setiap pagi &nbsp;&nbsp; ✦ &nbsp;&nbsp;</span>
+<span> Kue custom untuk acara spesial &nbsp;&nbsp; ✦ &nbsp;&nbsp;</span>
+<span> Rasa lembut dan tekstur premium &nbsp;&nbsp; ✦ &nbsp;&nbsp;</span>
+    </div>
+  </section>
+
+  <!-- ===================== VOUCHER / DISKON ===================== -->
+  <section class="voucher-showcase" aria-label="Promo voucher dan diskon">
+    <div class="voucher-card reveal-on-scroll">
+      <div class="voucher-decor" aria-hidden="true">
+       <i class="flower-dot f1" data-lucide="sparkles" aria-hidden="true"></i>
+        <i class="flower-dot f2" data-lucide="pill" aria-hidden="true"></i>
+        <i class="flower-dot f3" data-lucide="crown" aria-hidden="true"></i>
+      </div>
+      <div class="voucher-main">
+        <span class="voucher-badge"><i data-lucide="gift" aria-hidden="true" style="width:16px;height:16px;"></i> Voucher Spesial</span>
+        <span class="voucher-subbadge"><i data-lucide="zap" aria-hidden="true" style="width:16px;height:16px;"></i> Promo terbatas hari ini</span>
+        <h3>Diskon 12% + Bonus Box Kue Spesial</h3>
+        <p>Gunakan kode <strong>REAZ’S12</strong> saat checkout untuk mendapatkan potongan harga dan bonus kemasan eksklusif untuk pesanan istimewa.</p>
+        <div class="voucher-features">
+          <span>Gratis Ongkir area Bandung</span>
+          <span>Promo eksklusif 1–30 Juli 2026</span>
+          <span>Box kue custom</span>
+        </div>
+      </div>
+      <div class="voucher-side">
+        <div class="voucher-sticker"><i data-lucide="sparkles" aria-hidden="true" style="width:18px;height:18px;"></i></div>
+        <span class="voucher-code" id="voucherCodeText">REAZ’S12</span>
+        <p>minimal pembelian 2 item</p>
+        <button type="button" class="voucher-copy-btn" onclick="copyVoucherCode()">Salin Kode</button>
+        <a href="#products" class="btn">Lihat Promo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUK ===================== -->
+  <section class="products-section" id="products">
+
+    <!-- ===================== DETAIL PRODUK (detailView) ===================== -->
+  <section class="detail-view" id="detailView" aria-live="polite" style="display:none;" data-view="detailView">
+    <div class="detail-view-overlay" aria-hidden="true"></div>
+    <!-- konten detail dipisahkan dari produk grid oleh JS -->
+
+    <div class="detail-view-inner">
+      <div class="detail-view-header">
+      <button class="btn btn-outline" type="button" onclick="backToProducts()">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Produk
+        </button>
+        <span class="detail-view-hint"> Detail Produk</span>
+      </div>
+
+      <div class="detail-view-grid">
+        <div class="detail-view-media">
+          <div class="detail-view-img-wrap">
+            <img id="detailProductImage" alt="Gambar produk" src="" />
+          </div>
+          <div class="detail-view-media-emoji" id="detailProductEmoji"></div>
+        </div>
+
+        <div class="detail-view-info">
+          <div class="detail-view-category" id="detailProductCategory">-</div>
+          <h2 class="detail-view-name" id="detailProductName">-</h2>
+          <div class="detail-view-price" id="detailProductPrice">-</div>
+          <div class="detail-view-stock" id="detailProductStock">-</div>
+
+          <p class="detail-view-desc" id="detailProductDesc">-</p>
+
+          <div class="detail-view-actions">
+<button class="btn btn-primary btn-detail" type="button" id="detailAddToCartBtn" onclick="addToCart(lastSelectedProductId)">
+              <i class="fa-solid fa-cart-plus"></i> Tambah ke Keranjang
+            </button>
+          </div>
+
+          <p class="detail-view-note">Stok diperbarui saat checkout.</p>
+        </div>
+      </div>
+
+        <div class="detail-view-not-found" id="detailNotFound" style="display:none;">
+        <div class="not-found-icon"><i data-lucide="sparkles" aria-hidden="true" style="width:34px;height:34px;"></i></div>
+        <h3>Produk tidak ditemukan.</h3>
+        <p>Coba pilih produk lain dari daftar.</p>
+      </div>
+    </div>
+  </section>
+
+    <div class="section-header">
+      <p class="section-tag">Koleksi Kami</p>
+      <h2 class="section-title">Koleksi Roti & Kue Favorit</h2>
+      <p class="section-desc">Dibuat lembut, harum, dan penuh cinta untuk menemani momen santai maupun acara spesial Anda</p>
+    </div>
+
+    <div class="product-search-wrap">
+      <input type="text" id="productSearch" class="product-search" placeholder="Cari produk, kategori, atau keterangan..." />
+      <button class="product-search-btn" type="button" onclick="submitProductSearch()">Cari</button>
+    </div>
+
+    <!-- Filter kategori -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-category="semua" onclick="filterProducts('semua', this)">Semua</button>
+      <button class="filter-btn" data-category="Roti 🍞" onclick="filterProducts('Roti 🍞', this)">Roti 🍞</button>
+      <button class="filter-btn" data-category="Kue Klasik & Modern 🎂" onclick="filterProducts('Kue Klasik & Modern 🎂', this)">Kue Klasik & Modern 🎂</button>
+      <button class="filter-btn" data-category="Pastry & Viennoiserie 🥐" onclick="filterProducts('Pastry & Viennoiserie 🥐', this)">Pastry & Viennoiserie 🥐</button>
+      <button class="filter-btn" data-category="Kue Kering 🍪" onclick="filterProducts('Kue Kering 🍪', this)">Kue Kering 🍪</button>
+      <button class="filter-btn" data-category="Jajanan Pasar 🥯" onclick="filterProducts('Jajanan Pasar 🥯', this)">Jajanan Pasar 🥯</button>
+    </div>
+
+    <!-- Grid produk — diisi oleh JavaScript -->
+    </div>
+  </section>
+
+  <div class="detail-view-fallback-spacer" aria-hidden="true"></div>
+
+  <!-- Grid produk — diisi oleh JavaScript -->
+  <div class="products-grid" id="productsGrid"></div>
+
+  <!-- ===================== KEUNGGULAN ===================== -->
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon"></span>
+        <h3>Bahan Pilihan</h3>
+        <p>Kami memakai bahan berkualitas dan segar agar setiap roti dan kue terasa lembut, harum, dan istimewa.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon"></span>
+        <h3>Packaging Estetik</h3>
+        <p>Setiap pesanan dikemas rapi dan cantik, siap menjadi hadiah yang berkesan untuk orang tersayang.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon"></span>
+        <h3>Pengiriman Aman</h3>
+        <p>Layanan pengiriman cepat dan terjaga agar produk tetap fresh sampai di tangan Anda.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon"></span>
+        <h3>Kurasi Kustom</h3>
+        <p>Anda bisa berkonsultasi untuk memilih menu, ukuran, dan desain kue sesuai kebutuhan hari spesial Anda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VISI & MISI ===================== -->
+  <section class="vision-section">
+    <div class="section-header">
+     <p class="section-tag">Visi & Misi</p>
+      <h2 class="section-title">Apa yang Kami Usung</h2>
+      <p class="section-desc">Reaz’s Sweet Corner hadir untuk menghadirkan roti, pastry, dan kue berkualitas tinggi yang membuat setiap momen terasa lebih manis dan istimewa.</p>
+    </div>
+    <div class="vision-grid">
+      <div class="vision-card">
+        <h3>Visi</h3>
+        <p>Menjadi destinasi roti dan kue unggulan yang menginspirasi setiap momen santai, perayaan, dan kebahagiaan keluarga.</p>
+      </div>
+      <div class="vision-card">
+        <h3>Misi</h3>
+        <p>Menyediakan roti, pastry, dan kue dengan cita rasa berkualitas, memberikan pelayanan personal yang hangat, serta mengutamakan kepuasan pelanggan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INFO & BANTUAN ===================== -->
+ <section class="info-section">
+    <div class="section-header">
+      <p class="section-tag">Informasi Penting</p>
+      <h2 class="section-title">Semua yang Perlu Anda Ketahui</h2>
+    </div>
+    <div class="info-grid">
+      <article class="info-card" id="cara-pesan">
+        <button class="info-toggle" type="button" aria-expanded="false" aria-controls="cara-pesan-panel">
+          <span class="info-toggle__title">Cara Pesan</span>
+          <span class="info-toggle__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="info-panel" id="cara-pesan-panel" aria-hidden="true">
+          <ol class="info-list">
+            <li>Pilih roti, kue, atau pastry favorit Anda dari koleksi katalog kami.</li>
+            <li>Klik tombol Masukkan ke Keranjang atau Beli Sekarang untuk memesan produk.</li>
+            <li>Lanjutkan ke checkout, lakukan pembayaran virtual account/QRIS, dan manifest pesanan akan dikonfirmasi otomatis serta terkirim via WhatsApp.</li>
+          </ol>
+        </div>
+      </article>
+      <article class="info-card" id="syarat-ketentuan">
+        <button class="info-toggle" type="button" aria-expanded="false" aria-controls="syarat-ketentuan-panel">
+          <span class="info-toggle__title">Syarat & Ketentuan</span>
+          <span class="info-toggle__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="info-panel" id="syarat-ketentuan-panel" aria-hidden="true">
+          <ul class="info-list">
+            <li>Setiap produk dibuat dengan bahan berkualitas dan diproses sesuai urutan pesanan masuk.</li>
+            <li>Harga yang tertera bersifat mengikat, namun penggunaan kode voucher khusus tunduk pada kuota kupon yang tersedia.</li>
+            <li>Pengiriman berlaku untuk wilayah domestik dan area Bandung dengan layanan yang terjaga kualitasnya.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="info-card" id="faq">
+        <button class="info-toggle" type="button" aria-expanded="false" aria-controls="faq-panel">
+          <span class="info-toggle__title">FAQ</span>
+          <span class="info-toggle__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="info-panel" id="faq-panel" aria-hidden="true">
+          <ul class="info-list">
+            <li>Apakah produk aman dan teruji? Ya, semua produk dipilih dengan bahan berkualitas dan diproses dengan standar kebersihan yang baik.</li>
+            <li>Berapa lama proses distribusi pesanan? Layanan pengiriman reguler/gratis memakan waktu 1-2 hari, sedangkan pengiriman ekspres dapat lebih cepat sesuai daerah.</li>
+            <li>Apakah tersedia penawaran gratis ongkir? Ya, kami sering memberikan promo gratis ongkir khusus untuk area Bandung dan voucher khusus yang tertera di halaman produk.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== KONTAK ===================== -->
+ <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <div class="contact-info">
+        <p class="section-tag">Hubungi Kami</p>
+        <h2>Roti & Kue<br /><em>Favorit Anda</em></h2>
+        <p>Punya pesanan khusus, kue custom, atau konsultasi menu? Kami siap membantu mewujudkan pilihan terbaik untuk momen Anda.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <i data-lucide="map-pin" aria-hidden="true" style="font-size:1.1rem;flex-shrink:0;color:var(--pink-deep);"></i>
+            <span>Jl Nanas, No 12, Bandung</span>
+          </div>
+          <div class="contact-item">
+            <i data-lucide="smartphone" aria-hidden="true" style="font-size:1.1rem;flex-shrink:0;color:var(--pink-deep);"></i>
+            <span>+62 822-1158-6858 (WhatsApp)</span>
+          </div>
+          <div class="contact-item">
+            <i data-lucide="clock" aria-hidden="true" style="font-size:1.1rem;flex-shrink:0;color:var(--pink-deep);"></i>
+            <span>Senin – Jum'at, 08.00 – 22.00 WIB</span>
+          </div>
+          <div class="contact-item">
+            <i data-lucide="camera" aria-hidden="true" style="font-size:1.1rem;flex-shrink:0;color:var(--pink-deep);"></i>
+            <span>@reazsweetcorner (Instagram)</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrapper">
+        <div class="contact-form">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="contactName" placeholder="Nama lengkap Anda..." />
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp</label>
+            <input type="text" id="contactPhone" placeholder="+62..." />
+          </div>
+          <div class="form-group">
+            <label>Pesan / Pesanan</label>
+            <textarea id="contactMsg" rows="4" placeholder="Ceritakan kebutuhan pesanan, kue custom, atau pertanyaan Anda..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="submitContact()">Kirim Pesan via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-text"><i data-lucide="shopping-bag" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;color:var(--pink-deep);"></i> Reaz’s <em>Sweet Corner</em></span>
+        <p>Temukan koleksi roti, pastry, dan kue terbaik yang dibuat segar setiap hari untuk menemani suasana santai maupun acara spesial Anda.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Produk</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Kategori</h4>
+        <ul>
+          <li><a href="#products" onclick="event.preventDefault(); openCategory('Roti 🍞')">Roti 🍞</a></li>
+          <li><a href="#products" onclick="event.preventDefault(); openCategory('Pastry & Viennoiserie 🥐')">Pastry & Viennoiserie 🥐</a></li>
+          <li><a href="#products" onclick="event.preventDefault(); openCategory('Kue Klasik & Modern 🎂')">Kue Klasik & Modern 🎂</a></li>
+          <li><a href="#products" onclick="event.preventDefault(); openCategory('Kue Kering 🍪')">Kue Kering 🍪</a></li>
+          <li><a href="#products" onclick="event.preventDefault(); openCategory('Jajanan Pasar 🥯')">Jajanan Pasar 🥯</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#cara-pesan">Cara Pesan</a></li>
+          <li><a href="#syarat-ketentuan">Syarat & Ketentuan</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Reaz’s Sweet Corner. Developed by Reghina.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== CART SIDEBAR ===================== -->
+  <!-- Overlay gelap di belakang cart -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+  <!-- Panel keranjang -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div id="indahWatermark">Developed by Reghina</div>
+<div class="cart-header">
+        <h3><i data-lucide="shopping-bag" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;"></i> Keranjang Belanja</h3>
+      <button class="cart-close" onclick="toggleCart()"><i data-lucide="x" aria-hidden="true" style="width:18px;height:18px;"></i></button>
+    </div>
+
+    <!-- Daftar item cart — diisi JavaScript -->
+    <div class="cart-items" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+        <span><i data-lucide="shopping-bag" aria-hidden="true" style="width:18px;height:18px;"></i></span>
+        <p>Keranjangmu masih kosong.<br />Yuk pilih produk favoritmu dulu!</p>
+      </div>
+    </div>
+
+    <!-- Ringkasan total -->
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="voucher-box">
+        <label class="voucher-label" for="voucherInput">Kode Voucher</label>
+        <div class="voucher-row">
+          <input type="text" id="voucherInput" class="voucher-input" placeholder="Contoh: REAZ’S12" />
+          <button class="voucher-btn" type="button" onclick="applyVoucher()">Gunakan</button>
+        </div>
+        <p class="voucher-hint">Gunakan kode: REAZ’S12</p>
+        <div class="voucher-status" id="voucherStatus">Masukkan kode voucher untuk dapat diskon.</div>
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotalPrice">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Diskon</span>
+          <span id="discountPrice" class="discount-price">-Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Ongkir</span>
+          <span class="free-tag">GRATIS</span>
+        </div>
+        <div class="summary-row total-row">
+          <strong>Total</strong>
+          <strong id="totalPrice">Rp 0</strong>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="goToCheckout()">Checkout Sekarang</button>
+      <button class="btn btn-outline btn-full mt-8" onclick="clearCart()">Kosongkan Keranjang</button>
+    </div>
+  </aside>
+
+  <!-- Toast notifikasi -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
+  <!-- Google Analytics dummy (untuk dokumentasi PDF & requirement analytics) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Dummy GA
+    gtag('js', new Date());
+    gtag('config', 'UA-000000-2', { 'anonymize_ip': true });
+  </script>
+
+  <script>initCSWidget();</script>
+</body>
+</html>
+

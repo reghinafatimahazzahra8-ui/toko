@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Produk - Reaz's Sweet Corner</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DUMMY123"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DUMMY123');
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Montserrat:wght@200;400;500&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <!-- Products Data (Single Source of Truth) -->
+  <script src="js/products.js"></script>
+  
+  <style>
+    :root {
+    -ad-pink:      #9C515D; /* Mapped to --primary (Luxurious Muted Rose) */
+  --ad-pink-lt:   #E5A9B4; /* Mapped to --accent (Soft Premium Pink) */
+  --ad-pink-bg:   #FDFBF7; /* Mapped to --bg-ivory (High-end Ivory White) */
+  --ad-green:     #6E8E75; /* Mapped to --success (Sage Luxury Green) */
+  --ad-green-lt:  #F5EFEB; /* Mapped to --bg-beige (Elegant Nude Beige) */
+  --ad-white:     #FDFBF7; /* Mapped to --bg-ivory */
+  --ad-offwhite:  #F5EFEB; /* Mapped to --bg-beige */
+  --ad-border:    #E5A9B4; /* Mapped to --accent */
+  --ad-dark:      #3A2326; /* Mapped to --text-dark (Deep Mahogany) */
+  --ad-mid:       #7A5C61; /* Mapped to --text-muted (Rose Muted Accent) */
+  --ad-muted:     #7A5C61; /* Mapped to --text-muted */
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-beige);
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 15px;
+    }
+
+    .sold-count {
+      color: var(--text-muted);
+      font-size: 13px;
+      border-left: 1px solid var(--accent);
+      padding-left: 10px;
+      margin-left: 5px;
+    }
+
+    .review-section {
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid var(--accent);
+    }
+
+    .review-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--bg-beige);
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 15px rgba(58, 35, 38, 0.02);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .reviewer-name {
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-style: normal;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" onclick="if(typeof navigateTo === 'function') navigateTo('homeView'); else window.location.href='./index.html';">
+        <span class="brand-logo" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--primary);">RSC</span>
+        <span class="brand-name" style="font-family: 'Cormorant Garamond', serif; font-weight: 500; letter-spacing: 1px; color: var(--text-dark);">Reaz's Sweet Corner</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav" id="navMenu">
+        <a class="nav-link" href="#" onclick="navigateTo('homeView')"><i class="fa-solid fa-house"></i> Home</a>
+        <a class="nav-link" href="#" onclick="navigateTo('aboutView')"><i class="fa-solid fa-info-circle"></i> Tentang</a>
+        <a class="nav-link" href="#" onclick="navigateTo('productsView')"><i class="fa-solid fa-bag-shopping"></i> Produk</a>
+        <a class="nav-link" href="#" onclick="navigateTo('cartView')"><i class="fa-solid fa-cart-shopping"></i> Keranjang
+          <span class="badge" id="cartBadge" style="background: var(--primary);">0</span>
+        </a>
+        <a class="nav-link" href="#" onclick="navigateTo('loginView')" id="loginLink"><i class="fa-solid fa-user"></i> Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="productDetailView" class="page-view active container" style="padding: 40px 20px;">
+    <div id="detailRoot">
+      </div>
+  </main>
+
+  <footer class="site-footer" style="background: var(--bg-ivory); border-top: 1px solid var(--bg-beige); margin-top: 60px;">
+    <div class="container footer-grid">
+      <div>
+        <h3 style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: var(--primary);"><i class="fa-solid fa-store"></i> Reaz's Sweet Corner</h3>
+        <p class="muted">Penyedia roti artisan, pastry lezat, kue premium, dan cemilan spesial untuk setiap momen manis Anda.</p>
+      </div>
+      <div>
+        <h4>Kontak Toko</h4>
+        <ul class="footer-list" style="list-style: none; padding: 0;">
+          <li><i class="fa-solid fa-envelope" style="color: var(--primary);"></i> Email: <a href="mailto:hello@reazsweetcorner.test">hello@reazsweetcorner.test</a></li>
+          <li><i class="fa-solid fa-phone" style="color: var(--primary);"></i> Telepon: <a href="tel:+6282211586858">+62 822-1158-6858</a></li>
+          <li><i class="fa-solid fa-location-dot" style="color: var(--primary);"></i> Jl Nanas, No 12, Bandung</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Info Premium</h4>
+        <ul class="footer-list" style="list-style: none; padding: 0;">
+          <li><i class="fa-solid fa-circle-info"></i> Data Terenkapsulasi (Tanpa Database)</li>
+          <li><i class="fa-solid fa-star" style="color: var(--star-color);"></i> Akurasi Ulasan Bintang Premium 4.9+</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom" style="text-align: center; padding-top: 20px; border-top: 1px solid var(--bg-beige);">
+      <span>© <span id="year"></span> Reaz's Sweet Corner. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  
+  
+  <script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    function normalizeImagePath(p) {
+      if (!p) return "";
+      try {
+        return encodeURI(String(p).trim().replace(/\\/g, '/'));
+      } catch (e) {
+        return String(p);
+      }
+    }
+
+    function getProductImagePath(product) {
+      return product?.img || product?.foto || product?.image || "";
+    }
+
+    function getProductImageUrl(product) {
+      return normalizeImagePath(getProductImagePath(product));
+    }
+
+    function getProductById(id) {
+      const numericId = Number(id);
+      if (!Number.isNaN(numericId)) {
+        return products.find((item) => Number(item.id) === numericId) || null;
+      }
+      return null;
+    }
+
+    function renderDetailPage(product) {
+      const root = document.getElementById('detailRoot');
+      if (!root || !product) return;
+
+      const reviews = Array.isArray(product.reviews) && product.reviews.length
+        ? product.reviews
+        : [{ user: 'Guest', rate: 5, txt: 'Produk ini siap memanjakan pelanggan dengan kualitas premium.' }];
+
+      const averageRating = (reviews.reduce((sum, item) => sum + Number(item.rate || 0), 0) / reviews.length).toFixed(1);
+      const sold = Number(product.sold || 0);
+      const imageUrl = getProductImageUrl(product);
+
+      root.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 20px; align-items: start;">
+          <div>
+            ${imageUrl
+              ? `<img src="${imageUrl}" alt="${product.name}" style="width: 100%; border: 1px solid var(--accent); max-height: 450px; object-fit: cover;" />`
+              : `<div style="min-height: 320px; background: var(--bg-beige); display: flex; align-items: center; justify-content: center; color: var(--text-muted); border: 1px solid var(--accent);">Tidak ada gambar</div>`}
+          </div>
+          <div>
+            <div style="display:inline-block;padding:6px 12px;background:var(--bg-beige);color:var(--text-dark);font-size:13px;margin-bottom:12px;border-radius:999px;">${product.category || 'Produk'}</div>
+            <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 36px; margin-top: 0; margin-bottom: 10px; color: var(--text-dark); font-style: normal;">${product.name}</h1>
+
+            <div class="rating-badge">
+              <span style="color: var(--star-color);"><i class="fa-solid fa-star"></i> ${averageRating}</span>
+              <span class="sold-count">${sold.toLocaleString('id-ID')} Terjual</span>
+            </div>
+
+            <div style="font-size: 22px; color: var(--primary); font-weight: 500; margin-bottom: 20px;">
+              Rp ${Number(product.price || 0).toLocaleString('id-ID')}
+            </div>
+
+            <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 25px;">${product.desc || 'Deskripsi produk akan segera tersedia.'}</p>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="if(typeof addToCart === 'function'){ addToCart(${product.id}); } else { alert('Fitur keranjang tidak tersedia pada halaman ini'); }" style="padding: 14px 28px; background: var(--primary); color: var(--bg-ivory); border: none; font-weight: 500; letter-spacing: 1px; cursor: pointer;">
+                <i class="fa-solid fa-cart-plus"></i> Tambahkan Ke Keranjang
+              </button>
+              <a href="index.html" class="btn btn-secondary" style="padding: 14px 28px; background: transparent; border: 1px solid var(--accent); color: var(--text-dark); font-weight: 500; letter-spacing: 1px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Toko
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--text-dark); margin-bottom: 20px;">Ulasan Pelanggan (${reviews.length})</h3>
+          <div id="reviewsContainer">
+            ${reviews.map((review) => `
+              <div class="review-card">
+                <div class="review-header">
+                  <span class="reviewer-name">${review.user || 'Pelanggan'}</span>
+                  <span style="color: var(--star-color); font-size: 12px;">
+                    ${Array(Math.floor(Number(review.rate || 0))).fill('<i class="fa-solid fa-star"></i>').join('')}
+                    ${Number(review.rate || 0) % 1 !== 0 ? '<i class="fa-solid fa-star-half-stroke"></i>' : ''}
+                    <span style="color: var(--text-dark); margin-left: 4px; font-weight:500;">${Number(review.rate || 0).toFixed(1)}</span>
+                  </span>
+                </div>
+                <div class="review-text">"${review.txt || ''}"</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const product = getProductById(params.get('id')) || products[0] || null;
+      renderDetailPage(product);
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
+
+        
